@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ของขวัญวันพ่อให้ปู่ 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #fffdf8 0%,
+    #f8f2e8 60%,
+    #eee4d5 100%
+  );
+  color: #78664e;
+  font-family: "Mali", cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 25px 10px;
+}
+
+/* แสงพื้นหลัง */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #fff9e5 0, transparent 35%),
+    radial-gradient(circle at 80% 75%, #f8e7b5 0, transparent 35%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 500;
+  margin: 0 0 5px;
+  color: #92794e;
+  animation: fadeIn 1.5s ease both;
+  text-shadow: 0 2px 12px #e9d7a4;
+}
+
+.subtitle {
+  color: #aa9878;
+  font-size: 15px;
+  margin: 8px 0 12px;
+  animation: fadeIn 2s ease both;
+}
+
+/* พวงมาลัย */
+.garland-wrap {
+  width: min(96vw, 590px);
+  margin: 0 auto;
+  animation: arrive 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.garland-wrap svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 22px #78684a26);
+  transform-origin: 50% 12%;
+  animation: sway 4.8s ease-in-out 1.2s infinite;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.75);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sway {
+  0%,100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1.2deg) translateY(-3px);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  75% {
+    transform: rotate(-1.2deg) translateY(-2px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* เอฟเฟกต์ลอยทั่วหน้าจอ */
+#floating-effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.float-item {
+  position: absolute;
+  opacity: 0;
+  animation: floatAround ease-in-out forwards;
+  will-change: transform, opacity;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes floatAround {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(.6);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .8;
+  }
+
+  35% {
+    transform:
+      translate(
+        calc(var(--moveX) * .5),
+        calc(var(--moveY) * -.4)
+      )
+      rotate(20deg) scale(1);
+    opacity: .9;
+  }
+
+  65% {
+    transform:
+      translate(
+        var(--moveX),
+        var(--moveY)
+      )
+      rotate(-25deg) scale(.9);
+    opacity: .75;
+  }
+
+  100% {
+    transform:
+      translate(
+        calc(var(--moveX) * -.5),
+        calc(var(--moveY) * 1.3)
+      )
+      rotate(35deg) scale(.6);
+    opacity: 0;
+  }
+}
+
+/* ปุ่มเพลง เผื่อใช้ในอนาคต */
+.music-button {
+  margin: 12px auto;
+  padding: 12px 25px;
+  border: 1px solid #d8c39a;
+  border-radius: 30px;
+  background: #fffaf0;
+  color: #92794e;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.music-button:hover {
+  background: #f4e8ce;
+  transform: scale(1.04);
+}
+
+.music-button:active {
+  transform: scale(.96);
+}
+
+/* มือถือ */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 5px;
+  }
+
+  h1 {
+    margin-top: 10px;
+  }
+
+  .garland-wrap {
+    width: 96vw;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+}
+
+/* ลดการเคลื่อนไหวเมื่อผู้ใช้ตั้งค่าไว้ */
+@media (prefers-reduced-motion: reduce) {
+  .garland-wrap,
+  .garland-wrap svg,
+  h1,
+  .subtitle,
+  .float-item {
+    animation: none !important;
+  }
+
+  .float-item {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- พื้นที่แสดงเอฟเฟกต์ลอย -->
+<div id="floating-effects"></div>
+
+<main class="page">
+
+  <h1>สุขสันต์วันพ่อค่ะปู่</h1>
+  <p class="subtitle">ด้วยรักและความคิดถึง 🤍</p>
+
+  <!-- พวงมาลัย -->
+  <div class="garland-wrap">
+
+    <svg viewBox="0 0 520 680"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+
+        <!-- ดอกมะลิ -->
+        <g id="jasmine">
+          <ellipse cx="0" cy="-8" rx="8" ry="14"
+            fill="#f8e3a0" stroke="#d9bd70"/>
+
+          <ellipse cx="7.6" cy="-2.5" rx="8" ry="13"
+            transform="rotate(72 7.6 -2.5)"
+            fill="#f8e3a0" stroke="#d9bd70"/>
+
+          <ellipse cx="4.7" cy="7" rx="8" ry="13"
+            transform="rotate(144 4.7 7)"
+            fill="#f8e3a0" stroke="#d9bd70"/>
+
+          <ellipse cx="-4.7" cy="7" rx="8" ry="13"
+            transform="rotate(216 -4.7 7)"
+            fill="#f8e3a0" stroke="#d9bd70"/>
+
+          <ellipse cx="-7.6" cy="-2.5" rx="8" ry="13"
+            transform="rotate(288 -7.6 -2.5)"
+            fill="#f8e3a0" stroke="#d9bd70"/>
+
+          <circle r="3.3" fill="#c99b42"/>
+        </g>
+
+        <!-- ใบไม้ -->
+        <g id="leaf">
+          <path d="M0 0 Q13 -15 27 -5 Q15 12 0 0Z"
+            fill="#aab79a" stroke="#879477"/>
+
+          <path d="M2 0L22 -4"
+            stroke="#879477" fill="none"/>
+        </g>
+
+      </defs>
+
+      <!-- พวงมาลัย -->
+      <g class="wreath">
+
+        <ellipse cx="260" cy="245" rx="190" ry="201"
+          fill="none" stroke="#d8cbb6" stroke-width="2"/>
+
+        <!-- ดอกไม้รอบวง -->
+        <g id="flowers"></g>
+
+        <!-- สายพวงมาลัยและริบบิ้น -->
+        <g class="ribbon">
+
+          <path d="M260 423
+            C229 443 209 469 212 490
+            C237 483 253 468 260 446
+            C267 468 283 483 308 490
+            C311 469 291 443 260 423Z"
+            fill="#d8c5a5" stroke="#b69a69" stroke-width="1.7"/>
+
+          <path d="M260 423 C239 446 240 464 260 478
+            C280 464 281 446 260 423Z"
+            fill="#fffdf8" stroke="#b69a69"/>
+
+          <!-- สายห้อย 3 สาย -->
+          <path d="M239 479 C228 515 220 555 224 632"
+            fill="none" stroke="#b69a69" stroke-width="2.2"/>
+
+          <path d="M260 480 C260 526 260 574 260 655"
+            fill="none" stroke="#b69a69" stroke-width="2.5"/>
+
+          <path d="M281 479 C292 515 300 555 296 632"
+            fill="none" stroke="#b69a69" stroke-width="2.2"/>
+
+          <!-- ดอกไม้บนสายห้อย -->
+          <g fill="#f8e3a0" stroke="#d9bd70">
+
+            <circle cx="235" cy="510" r="8"/>
+            <circle cx="230" cy="531" r="8"/>
+            <circle cx="227" cy="552" r="8"/>
+            <circle cx="226" cy="574" r="8"/>
+            <circle cx="228" cy="596" r="8"/>
+            <circle cx="231" cy="617" r="8"/>
+
+            <circle cx="285" cy="510" r="8"/>
+            <circle cx="290" cy="531" r="8"/>
+            <circle cx="293" cy="552" r="8"/>
+            <circle cx="294" cy="574" r="8"/>
+            <circle cx="292" cy="596" r="8"/>
+            <circle cx="289" cy="617" r="8"/>
+
+            <circle cx="260" cy="505" r="9"/>
+            <circle cx="260" cy="529" r="9"/>
+            <circle cx="260" cy="553" r="9"/>
+            <circle cx="260" cy="577" r="9"/>
+            <circle cx="260" cy="601" r="9"/>
+            <circle cx="260" cy="625" r="9"/>
+
+          </g>
+
+          <!-- ปลายสาย -->
+          <path d="M224 632 Q216 647 224 660 Q232 647 224 632Z
+                   M260 655 Q250 669 260 678 Q270 669 260 655Z
+                   M296 632 Q288 647 296 660 Q304 647 296 632Z"
+            fill="#e8dcc8" stroke="#b69a69"/>
+
+        </g>
+      </g>
+    </svg>
+
+  </div>
+
+</main>
+
+<!-- เพลงบรรเลง -->
+<audio id="bgMusic" autoplay loop playsinline>
+  <source src="./instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* =================================
+   1. สร้างดอกไม้รอบพวงมาลัย
+================================= */
+
+const flowerGroup = document.getElementById("flowers");
+
+for (let row = 0; row < 2; row++) {
+
+  const count = row === 0 ? 48 : 42;
+  const rx = row === 0 ? 183 : 157;
+  const ry = row === 0 ? 194 : 168;
+
+  for (let i = 0; i < count; i++) {
+
+    const angle = (Math.PI * 2 * i / count) +
+      (row === 1 ? Math.PI / 48 : 0);
+
+    const x = 260 + rx * Math.cos(angle);
+    const y = 245 + ry * Math.sin(angle);
+
+    const flower = document.createElementNS(
+      "http://www.w3.org/2000/svg", "use"
+    );
+
+    flower.setAttribute("href", "#jasmine");
+
+    flower.setAttribute(
+      "transform",
+      `translate(${x} ${y}) rotate(${angle * 180 / Math.PI + 90}) scale(${row === 0 ? 1 : .88})`
+    );
+
+    flowerGroup.appendChild(flower);
+  }
+}
+
+
+/* =================================
+   2. เอฟเฟกต์หัวใจ ดอกไม้ และแสงลอย
+================================= */
+
+const floatingArea = document.getElementById("floating-effects");
+
+const floatingSymbols = [
+  "♡", "♥", "♡", "✿", "❀", "✧", "⋆", "✦", "❁"
+];
+
+const floatingColors = [
+  "#d8b76d",
+  "#f0dca9",
+  "#ffffff",
+  "#c8b58e",
+  "#e8c98a"
+];
+
+function createFloatingItem() {
+
+  const item = document.createElement("span");
+
+  item.className = "float-item";
+
+  item.textContent =
+    floatingSymbols[
+      Math.floor(Math.random() * floatingSymbols.length)
+    ];
+
+  const size = 12 + Math.random() * 25;
+  const duration = 10 + Math.random() * 12;
+
+  /* ตำแหน่งเริ่มต้นทั่วหน้าจอ */
+  item.style.left = Math.random() * 100 + "%";
+  item.style.top = Math.random() * 100 + "%";
+
+  item.style.fontSize = size + "px";
+
+  /* ระยะทางการเคลื่อนที่ */
+  item.style.setProperty(
+    "--moveX",
+    (Math.random() * 240 - 120) + "px"
+  );
+
+  item.style.setProperty(
+    "--moveY",
+    (Math.random() * 240 - 120) + "px"
+  );
+
+  item.style.animationDuration = duration + "s";
+
+  item.style.color =
+    floatingColors[
+      Math.floor(Math.random() * floatingColors.length)
+    ];
+
+  item.style.textShadow =
+    "0 0 12px rgba(232, 201, 138, .7)";
+
+  floatingArea.appendChild(item);
+
+  /* ลบเมื่อแอนิเมชันจบ */
+  setTimeout(() => {
+    item.remove();
+  }, duration * 1000);
+}
+
+
+/* สร้างเอฟเฟกต์เริ่มต้น */
+for (let i = 0; i < 40; i++) {
+  setTimeout(createFloatingItem, i * 150);
+}
+
+
+/* สร้างเอฟเฟกต์เพิ่มอย่างต่อเนื่อง */
+setInterval(createFloatingItem, 450);
+
+
+/* =================================
+   3. ระบบเพลงบรรเลงอัตโนมัติ
+================================= */
+
+const music = document.getElementById("bgMusic");
+
+music.volume = 0.5;
+
+
+/* พยายามเล่นเพลงเมื่อเปิดเว็บไซต์ */
+async function startMusic() {
+
+  if (!music.paused) return;
+
+  try {
+
+    await music.play();
+
+  } catch (error) {
+
+    // หากเบราว์เซอร์บล็อก autoplay
+    // จะรอการแตะหน้าจอหรือคลิกที่ใดก็ได้บนเว็บไซต์
+
+  }
+}
+
+
+/* ทดลองเล่นเพลงเมื่อโหลดหน้าเว็บ */
+window.addEventListener("load", () => {
+
+  startMusic();
+
+});
+
+
+/* ลองเริ่มเล่นอีกครั้งเมื่อผู้ใช้แตะหรือคลิกหน้าเว็บ */
+document.addEventListener("click", startMusic);
+
+document.addEventListener("touchstart", startMusic);
+
+document.addEventListener("keydown", startMusic);
+
+
+/* เมื่อกลับมาเปิดหน้าเว็บอีกครั้ง */
+document.addEventListener("visibilitychange", () => {
+
+  if (!document.hidden && music.paused) {
+
+    startMusic();
+
+  }
+});
+
+</script>
+
+</body>
+</html>
