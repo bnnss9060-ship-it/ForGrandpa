@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ของขวัญวันพ่อให้ปู่ 🤍</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -365,7 +366,7 @@ h1 {
 </main>
 
 <!-- เพลงบรรเลง -->
-<audio id="bgMusic" autoplay loop playsinline>
+<audio id="bgMusic" autoplay playsinline preload="auto">
   <source src="./instrumental.mp3" type="audio/mpeg">
 </audio>
 
@@ -486,57 +487,67 @@ setInterval(createFloatingItem, 450);
 
 
 /* =================================
-   3. ระบบเพลงบรรเลงอัตโนมัติ
+   3. ระบบเพลงบรรเลง 25 วินาที
 ================================= */
 
 const music = document.getElementById("bgMusic");
 
 music.volume = 0.5;
+music.loop = false;
 
+let musicFinished = false;
+let musicTimer = null;
 
-/* พยายามเล่นเพลงเมื่อเปิดเว็บไซต์ */
+/* เริ่มเล่นเพลง */
 async function startMusic() {
 
-  if (!music.paused) return;
+  if (musicFinished || !music.paused) return;
 
   try {
-
     await music.play();
-
   } catch (error) {
-
     // หากเบราว์เซอร์บล็อก autoplay
-    // จะรอการแตะหน้าจอหรือคลิกที่ใดก็ได้บนเว็บไซต์
-
+    // จะรอให้ผู้ใช้คลิกหรือแตะหน้าจอ
   }
 }
 
+/* เริ่มนับเวลาเมื่อเพลงเริ่มเล่นจริง */
+music.addEventListener("playing", () => {
+
+  if (musicFinished || musicTimer !== null) return;
+
+  musicTimer = setTimeout(() => {
+
+    music.pause();
+    music.currentTime = 0;
+    musicFinished = true;
+
+    clearTimeout(musicTimer);
+    musicTimer = null;
+
+  }, 25000);
+
+});
+
+/* หากเพลงจบเองก่อน 25 วินาที ให้ถือว่าจบแล้ว */
+music.addEventListener("ended", () => {
+
+  musicFinished = true;
+
+  if (musicTimer !== null) {
+    clearTimeout(musicTimer);
+    musicTimer = null;
+  }
+
+});
 
 /* ทดลองเล่นเพลงเมื่อโหลดหน้าเว็บ */
-window.addEventListener("load", () => {
+window.addEventListener("load", startMusic);
 
-  startMusic();
-
-});
-
-
-/* ลองเริ่มเล่นอีกครั้งเมื่อผู้ใช้แตะหรือคลิกหน้าเว็บ */
+/* หาก autoplay ถูกบล็อก ให้เริ่มเล่นเมื่อผู้ใช้แตะหรือคลิก */
 document.addEventListener("click", startMusic);
-
 document.addEventListener("touchstart", startMusic);
-
 document.addEventListener("keydown", startMusic);
-
-
-/* เมื่อกลับมาเปิดหน้าเว็บอีกครั้ง */
-document.addEventListener("visibilitychange", () => {
-
-  if (!document.hidden && music.paused) {
-
-    startMusic();
-
-  }
-});
 
 </script>
 
